@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/badge.png">
+<title>Star's Sweet Treats — New Order Form Preview for Star</title>
+<style>
+  :root{--sage:#A3B18A;--sage-light:#DDE5D0;--dark:#344E41;--dark2:#3A5A40;--cream:#FEFAE0;--paper:#FBF8EC;--ink:#2b2b26;--gold:#D9A441}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  .demo-banner{background:var(--dark);color:var(--cream);text-align:center;padding:8px 12px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.4px}
+  .demo-banner b{color:var(--gold)}
+  header{background:var(--cream);text-align:center;padding:26px 16px 10px}
+  .badge{width:92px;height:92px;border-radius:50%;margin:0 auto 6px;display:block}
+  .wordmark{width:min(330px,84%);height:auto;display:block;margin:0 auto}
+  .hero-photo{width:100%;max-height:330px;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block}
+  .thumb{padding:0!important;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  h1{color:var(--dark);font-size:32px}
+  .tagline{font-style:italic;color:var(--dark2)}
+  nav{position:sticky;top:0;background:var(--dark);z-index:10;display:flex;gap:4px;overflow-x:auto;padding:0 8px}
+  nav a{color:var(--cream);text-decoration:none;padding:12px 14px;font-family:Arial,sans-serif;font-size:14px;white-space:nowrap}
+  nav a:hover{background:var(--dark2)}
+  section{max-width:960px;margin:0 auto;padding:34px 18px}
+  h2{color:var(--dark);font-size:25px;margin-bottom:6px}
+  .sub{color:#5a5a50;margin-bottom:18px}
+  .hero{background:linear-gradient(135deg,var(--sage-light),var(--cream));border-radius:14px;padding:30px 22px;text-align:center}
+  .hero p{max-width:620px;margin:10px auto 18px}
+  .btn{display:inline-block;background:var(--dark2);color:#fff;border:none;border-radius:24px;padding:12px 26px;font-size:16px;cursor:pointer;text-decoration:none;font-family:Arial,sans-serif;margin:4px}
+  .btn.light{background:var(--sage);color:var(--dark)}
+  .btn.gold{background:var(--gold);color:var(--dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;font-family:Arial,sans-serif;font-size:13px}
+  .trust span{background:#fff;border:1px solid var(--sage);border-radius:16px;padding:5px 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--sage-light);border-radius:12px;padding:16px}
+  .card h3{color:var(--dark2);font-size:18px}
+  .price{font-family:Arial,sans-serif;font-size:14px;color:#555;margin:4px 0 8px}
+  .thumb{height:86px;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--dark);font-style:italic;font-size:13px;text-align:center;padding:6px}
+  .pkg{border:2px solid var(--sage)}
+  .pkg .big{font-size:26px;color:var(--dark);font-weight:bold}
+  form{background:#fff;border:1px solid var(--sage-light);border-radius:12px;padding:20px}
+  label{display:block;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;margin:14px 0 5px;color:var(--dark)}
+  select,input,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:15px;font-family:Arial,sans-serif;background:#fff}
+  .dozen-block{border:1px dashed var(--sage);border-radius:10px;padding:12px;margin-top:12px;background:var(--paper)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .totals{background:var(--sage-light);border-radius:10px;padding:14px;margin-top:16px;font-family:Arial,sans-serif}
+  .totals div{display:flex;justify-content:space-between;padding:2px 0}
+  .note{font-size:13px;color:#666;font-family:Arial,sans-serif;margin-top:6px}
+  .warn{color:#9c3b1b;font-weight:bold}
+  .starview{background:var(--dark);color:var(--cream);border-radius:14px;padding:22px}
+  .starview h2{color:var(--cream)}
+  .req{background:#fff;color:var(--ink);border-radius:10px;padding:16px;font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap}
+  .hidden{display:none}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .gal figure{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--sage-light)}
+  .gal .ph{height:110px;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:12px;color:var(--dark);text-align:center;padding:8px}
+  .gal figcaption{font-size:12px;padding:7px 9px;font-family:Arial,sans-serif}
+  .filters{margin-bottom:12px}
+  .filters button{border:1px solid var(--dark2);background:#fff;color:var(--dark2);border-radius:16px;padding:6px 14px;margin:2px;cursor:pointer;font-family:Arial,sans-serif;font-size:13px}
+  .filters button.on{background:var(--dark2);color:#fff}
+  table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--sage-light);padding:9px;text-align:left;vertical-align:top}
+  th{background:var(--sage-light);color:var(--dark)}
+  footer{background:var(--dark);color:var(--cream);text-align:center;padding:22px;font-size:14px}
+  .ok{background:#e7f2df;border:1px solid var(--sage);border-radius:10px;padding:14px;margin-top:14px;font-family:Arial,sans-serif}
+</style>
+</head>
+<body>
+<div class="demo-banner">PREVIEW FOR STAR — a possible new order form style. Nothing here takes a real order or payment — try it out and see how it feels. <b>Star's Sweet Treats</b></div>
+
+<header>
+  <img class="badge" src="assets/badge.png" alt="Star's Sweet Treats round badge">
+  <img class="wordmark" src="assets/logo.png" alt="Star's Sweet Treats">
+  <p class="tagline">Homemade cake pops, cakesicles and dipped treats — made by me, in Belleville.</p>
+</header>
+
+<nav>
+  <a href="#menu">Menu</a><a href="#order">Order Treats</a><a href="#catering">Parties &amp; Catering</a><a href="#gallery">Gallery</a><a href="#how">How Ordering Works</a><a href="#star">Star's View (demo)</a><a href="#feedback">What Do You Think?</a>
+</nav>
+
+<section>
+  <div class="hero">
+    <img class="hero-photo" src="assets/hero.jpg" alt="Sunflower and bee cakesicles">
+    <h2>Hi, I'm Star!</h2>
+    <p>I make custom treats for birthdays, weddings, holidays and just because. Have a look at what I make, build your order below, and I'll confirm it myself — every order is pending my approval until your deposit is in.</p>
+    <a class="btn" href="#menu">See the menu</a><a class="btn light" href="#order">Order treats</a>
+    <div class="trust"><span>Inspected home kitchen — Southeast Public Health, zero violations (July 2026)</span><span>Certified Food Handler</span><span>Pickup in Belleville</span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <p class="sub">Prices per treat — most orders are by the dozen. Up to two flavours per dozen — pick one, or split a dozen between two favourites. Minimum order 6 treats.</p>
+  <div class="grid" id="menuGrid"></div>
+  <h2 style="margin-top:30px">Party Packages — themed to your colours, theming included</h2>
+  <div class="grid" id="pkgGrid"></div>
+  <p class="note">Extras: edible images +$0.25 per treat · individual packaging +$5 per dozen (cake pops and cakesicles). Flavours: Cosmic Brownie, Vanilla Funfetti, Chocolate, Cookies &amp; Cream, Strawberry, Red Velvet, Lemon, S'mores, Peanut Butter, Mint Chocolate, Pumpkin Spice, Cherry Chip, Apple Pie, Chocolate Chip Cookie Dough — or ask me about custom.</p>
+</section>
+
+<section id="order">
+  <h2>Order Treats</h2>
+  <p class="sub">Build your order by the dozen. The builder does the rules for you: up to two flavours per dozen, dates inside 2 weeks are blocked (a month for weddings and large orders), and your deposit is worked out before you send it. Nothing is final until I confirm.</p>
+  <form id="orderForm">
+    <div id="dozens"></div>
+    <button type="button" class="btn light" id="addDozen">+ Add another dozen</button>
+    <div class="row">
+      <div><label>Pickup date</label><input type="date" id="pickup" required><p class="note" id="dateNote"></p></div>
+      <div><label>Is this a wedding or a large order (5+ dozen)?</label><select id="large"><option value="no">No</option><option value="yes">Yes — needs a month's notice</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>Your name</label><input id="cname" required placeholder="Your name"></div>
+      <div><label>Email</label><input id="cemail" type="email" required placeholder="you@email.com"></div>
+    </div>
+    <label>Have a picture of what you'd like? (optional)</label>
+    <input type="file" id="cphoto" accept="image/*">
+    <label>Anything I should know? (colours, theme, message on the treats)</label>
+    <textarea id="cnotes" rows="3" placeholder="Tell me about your occasion..."></textarea>
+    <div class="totals" id="totals"></div>
+    <p class="note">Allergies: my kitchen uses wheat, milk, eggs, peanuts, tree nuts and soy. Rush orders (inside 2 weeks, if I can fit them in) are paid in full upfront once I confirm.</p>
+    <button class="btn gold" type="submit" style="margin-top:14px">Send my order request</button>
+    <div class="ok hidden" id="sentMsg"></div>
+  </form>
+</section>
+
+<section id="catering">
+  <h2>Parties &amp; Catering</h2>
+  <p class="sub">Feeding a crowd — a wedding, a shower, a work party, a school event? Don't squeeze that into the treat form. Tell me about the event and I'll build you a quote. The packages above are the starting point; this conversation is where the big orders live.</p>
+  <form id="caterForm">
+    <div class="row">
+      <div><label>Event date</label><input type="date" id="edate" required></div>
+      <div><label>How many guests?</label><input type="number" id="eguests" min="10" placeholder="e.g. 60" required></div>
+    </div>
+    <div class="row">
+      <div><label>Occasion</label><select id="eocc"><option>Wedding</option><option>Birthday</option><option>Baby / bridal shower</option><option>Work or school event</option><option>Holiday party</option><option>Something else</option></select></div>
+      <div><label>Budget range (optional)</label><select id="ebudget"><option>Not sure yet</option><option>Under $100</option><option>$100 – $200</option><option>$200 – $350</option><option>$350+</option></select></div>
+    </div>
+    <label>Your name and email</label><input id="ename" placeholder="Name" required style="margin-bottom:8px"><input id="eemail" type="email" placeholder="Email" required>
+    <label>Tell me about it</label><textarea id="enotes" rows="3" placeholder="Theme, colours, favourite flavours, anything you've seen in my gallery..."></textarea>
+    <button class="btn" type="submit" style="margin-top:14px">Ask about my event</button>
+    <div class="ok hidden" id="caterMsg"></div>
+  </form>
+</section>
+
+<section id="gallery">
+  <h2>My Work</h2>
+  <p class="sub">A few of my favourites — my full gallery carries 50 photos. Tap a filter to browse by treat.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button><button data-f="pops">Cake Pops</button><button data-f="sicles">Cakesicles</button><button data-f="oreos">Oreos</button><button data-f="party">Parties</button><button data-f="seasonal">Seasonal</button>
+  </div>
+  <div class="gal" id="galGrid"></div>
+</section>
+
+<section id="how">
+  <h2>How Ordering Works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Send a request</h3><p>Build your order above. You'll get an email right away so you know it reached me.</p></div>
+    <div class="card"><h3>2. I confirm</h3><p>I check my calendar and confirm by email. A 50% deposit holds your date — e-transfer, cash, or a payment link. Questions or changes? Just reply to my email or message my Facebook Page and we'll sort it out.</p></div>
+    <div class="card"><h3>3. Pickup in Belleville</h3><p>I bake Tuesdays and Thursdays. Pick up on your date and pay the balance then — card is fine too.</p></div>
+  </div>
+</section>
+
+<section id="star">
+  <div class="starview">
+    <h2>Star's View — what Star sees (demo)</h2>
+    <p style="margin-bottom:14px">This is the other half of the design: when a request comes in, Star doesn't open a dashboard. She gets one tidy card like this, on her phone. One tap accepts it. If something needs adjusting, the reply buttons open a conversation — email or Facebook Messenger — with the order already quoted, so she's never re-typing details. Send a test order above and watch this card fill in.</p>
+    <div class="req" id="starCard">No requests yet in this demo. Build an order in "Order Treats" and send it — it will land here exactly the way it would land on Star's phone.</div>
+    <div id="starBtns" class="hidden" style="margin-top:14px">
+      <button class="btn gold" id="acceptBtn">Accept this order</button>
+      <a class="btn light" id="replyMail" href="#">Reply by email</a>
+      <a class="btn light" href="https://www.facebook.com/StarsSweets2026" target="_blank" rel="noopener">Reply on Messenger</a>
+      <p class="note" style="color:var(--sage-light);margin-top:10px" id="acceptNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>What do you think, Star?</h2>
+  <p class="sub">This is just a preview of a cleaner order form — your live form has not changed, and nothing ordered here is real. Three questions only:</p>
+  <div class="grid">
+    <div class="card"><h3>1. Is this easier?</h3><p>Easier than the form your customers use now — or about the same?</p></div>
+    <div class="card"><h3>2. Would you send a customer here?</h3><p>If a customer asked how to order, would you be happy sending them to a form like this?</p></div>
+    <div class="card"><h3>3. Anything missing?</h3><p>Anything you always need from a customer that this form does not ask for?</p></div>
+  </div>
+</section>
+
+<footer>Star's Sweet Treats · Belleville, Ontario · Pickup only · Demo build — December 2026</footer>
+
+<script>
+const PRODUCTS=[
+ {img:'menu-pops.jpg',id:'pops',name:'Cake Pops',plain:3.50,themed:4.00,unit:'per treat',blurb:'My classic — cake on a stick, dipped and decorated.',c:'#DDE5D0'},
+ {img:'menu-mini.jpg',id:'mini',name:'Mini Cakesicles',plain:3.50,themed:4.00,unit:'per treat',blurb:'Little cakesicles, just the right size for little hands.',c:'#F3E5C8'},
+ {img:'menu-sicles.jpg',id:'sicles',name:'Cakesicles',plain:4.00,themed:5.00,unit:'per treat',blurb:'Full-size cakesicles — the sunflower-and-bee ones are my favourite to make.',c:'#EAD9E8'},
+ {img:'menu-oreos.jpg',id:'oreos',name:'Dipped Oreos',plain:2.00,themed:2.25,unit:'each — $2.25 with an edible image',blurb:'Chocolate-dipped Oreos. Flat price, no themed upcharge.',c:'#D8E4EC'},
+ {img:'menu-pucks.jpg',id:'pucks',name:'Oreo Pucks',plain:3.00,themed:3.00,unit:'each',blurb:'A whole Oreo puck, dipped thick.',c:'#E8DCC8'},
+ {img:'menu-rk.jpg',id:'rk',name:'Rice Krispie Treats',plain:2.50,themed:3.00,unit:'per treat',blurb:'Gooey, homemade, decorated to match your theme.',c:'#F6D8D8'}
+];
+const PACKAGES=[
+ {name:'Small Party Package',price:78,desc:'24 treats — a mix to feed a small party, themed to your colours.'},
+ {name:'Medium Party Package',price:174,desc:'48 treats — the birthday-party sweet spot, themed to your colours.'},
+ {name:'Large Party Package',price:270,desc:'72 treats — weddings, showers and big celebrations, themed to your colours.'}
+];
+const FLAVOURS=['Cosmic Brownie','Vanilla Funfetti','Chocolate','Cookies & Cream','Strawberry','Red Velvet','Lemon',"S'mores",'Peanut Butter','Mint Chocolate','Pumpkin Spice','Cherry Chip','Apple Pie','Chocolate Chip Cookie Dough','Custom — ask me'];
+const money=n=>'$'+n.toFixed(2);
+
+const menuGrid=document.getElementById('menuGrid');
+PRODUCTS.forEach(p=>{menuGrid.innerHTML+=`<div class="card"><div class="thumb"><img src="assets/${p.img}" alt="${p.name}" loading="lazy"></div><h3>${p.name}</h3><div class="price">${p.id==='oreos'?money(p.plain)+' each · $2.25 with edible image':money(p.plain)+' flavoured / '+money(p.themed)+' themed · '+p.unit}</div><p>${p.blurb}</p></div>`});
+const pkgGrid=document.getElementById('pkgGrid');
+PACKAGES.forEach(p=>{pkgGrid.innerHTML+=`<div class="card pkg"><div class="big">${money(p.price)}</div><h3>${p.name}</h3><p>${p.desc}</p></div>`});
+
+const GALLERY=[['pops','Cakepop Bouquet','A bouquet that you can eat!','gal-bouquet.jpg'],['sicles','Sunflower and bee cakesicles','My signature set','gal-sunflower.jpg'],['oreos','Christmas Oreos','Holiday favourites','gal-christmas.jpg'],['seasonal','Ghost cake pops','Halloween favourites','gal-ghost.jpg'],['party','Gender reveal treat box','He or she?','gal-gender.jpg'],['sicles','Rainbow Cakesicles','Bright and cheerful','gal-rainbow.jpg'],['oreos','Pokemon Themed Oreos','For a very happy birthday','gal-pokemon.jpg'],['party','Wedding cakesicles','White and lavender, for weddings and showers','gal-wedding.jpg']];
+const galGrid=document.getElementById('galGrid');
+function renderGal(f){galGrid.innerHTML='';GALLERY.filter(g=>f==='all'||g[0]===f).forEach(g=>{galGrid.innerHTML+=`<figure><div class="ph"><img src="assets/${g[3]}" alt="${g[1]}" loading="lazy"></div><figcaption><b>${g[1]}</b><br>${g[2]}</figcaption></figure>`})}
+renderGal('all');
+document.getElementById('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');renderGal(e.target.dataset.f)});
+
+let dozenCount=0;
+function dozenBlock(){
+ dozenCount++;
+ const d=document.createElement('div');d.className='dozen-block';d.id='dz'+dozenCount;
+ let opts=PRODUCTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+ let fopts=FLAVOURS.map(f=>`<option>${f}</option>`).join('');
+ d.innerHTML=`<div class="row"><div><label>Treat</label><select class="dz-prod">${opts}</select></div>
+ <div><label>Style</label><select class="dz-style"><option value="plain">Flavoured</option><option value="themed">Custom themed</option></select></div></div>
+ <div class="row"><div><label>How many dozen?</label><select class="dz-qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+ <div><label>Flavours for this dozen (up to 2)</label><select class="dz-flav">${fopts}</select><select class="dz-flav2" style="margin-top:6px"><option value="">No second flavour</option>${fopts}</select></div></div>
+ <div class="row"><div><label><input type="checkbox" class="dz-img" style="width:auto"> Edible images (+$0.25/treat)</label></div>
+ <div><label><input type="checkbox" class="dz-pack" style="width:auto"> Individual packaging (+$5/dozen)</label></div></div>`;
+ document.getElementById('dozens').appendChild(d);
+ d.querySelectorAll('select,input').forEach(el=>el.addEventListener('change',calc));
+}
+document.getElementById('addDozen').addEventListener('click',()=>{dozenBlock();calc()});
+dozenBlock();
+
+function setMinDate(){
+ const large=document.getElementById('large').value==='yes';
+ const days=large?30:14;const dt=new Date();dt.setDate(dt.getDate()+days);
+ const iso=dt.toISOString().split('T')[0];
+ const pk=document.getElementById('pickup');pk.min=iso;
+ document.getElementById('dateNote').innerHTML='Earliest pickup: <b>'+dt.toDateString()+'</b> ('+(large?'1 month':'2 weeks')+' notice). Earlier date needed? Send it as a rush request in your note — rush orders are paid in full upfront once Star confirms.';
+ if(pk.value&&pk.value<iso){pk.value='';}
+ calc();
+}
+document.getElementById('large').addEventListener('change',setMinDate);
+setMinDate();
+
+function calc(){
+ let total=0,lines=[];
+ document.querySelectorAll('.dozen-block').forEach(d=>{
+  const p=PRODUCTS.find(x=>x.id===d.querySelector('.dz-prod').value);
+  const style=d.querySelector('.dz-style').value;
+  const qty=+d.querySelector('.dz-qty').value;
+  const flav=d.querySelector('.dz-flav').value; const flav2=d.querySelector('.dz-flav2').value;
+  let unit=(p.id==='oreos'&&style==='themed')?2.25:(style==='themed'?p.themed:p.plain);
+  let line=unit*12*qty;
+  if(d.querySelector('.dz-img').checked)line+=0.25*12*qty;
+  if(d.querySelector('.dz-pack').checked)line+=5*qty;
+  total+=line;
+  lines.push(`${qty} dozen ${p.name} (${style==='themed'?'themed':'flavoured'}, ${flav}${flav2?' + '+flav2:''}) — ${money(line)}`);
+ });
+ document.getElementById('totals').innerHTML=lines.map(l=>`<div><span>${l}</span></div>`).join('')+
+ `<div style="border-top:1px solid var(--dark);margin-top:6px;padding-top:6px"><span><b>Total</b></span><b>${money(total)}</b></div>
+ <div><span>Deposit to hold your date (50%)</span><span>${money(total/2)}</span></div>
+ <div><span>Balance at pickup</span><span>${money(total-total/2)}</span></div>`;
+ return{total,lines};
+}
+document.getElementById('orderForm').addEventListener('change',calc);calc();
+
+let lastOrder=null;
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const{total,lines}=calc();
+ const name=document.getElementById('cname').value,email=document.getElementById('cemail').value;
+ const date=document.getElementById('pickup').value,notes=document.getElementById('cnotes').value;
+ lastOrder={name,email,date,notes,total,lines};
+ const msg=document.getElementById('sentMsg');msg.classList.remove('hidden');
+ msg.innerHTML=`<b>Request sent (demo).</b> Thanks, ${name}! In the real version you'd get an email right away, and Star would get the card below. Your order is pending until Star confirms and your ${money(total/2)} deposit is in. Questions meanwhile? Just reply to that email or message the Facebook Page.`;
+ document.getElementById('starCard').textContent=`NEW ORDER REQUEST\nFrom: ${name} (${email})\nPickup: ${date}\n\n${lines.join('\n')}\n\nTotal: ${money(total)} · Deposit: ${money(total/2)} · Balance at pickup: ${money(total-total/2)}${notes?'\n\nNote from customer: '+notes:''}`;
+ document.getElementById('starBtns').classList.remove('hidden');
+ document.getElementById('acceptNote').textContent='';
+ document.getElementById('replyMail').href=`mailto:${email}?subject=${encodeURIComponent("Your Star's Sweet Treats order")}&body=${encodeURIComponent("Hi "+name+", thanks for your order request! About your treats for "+date+" — ")}`;
+ document.getElementById('star').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('acceptBtn').addEventListener('click',()=>{
+ if(!lastOrder)return;
+ document.getElementById('acceptNote').innerHTML=`Accepted (demo). In the real version this one tap emails ${lastOrder.name} a confirmation with the deposit details — ${money(lastOrder.total/2)} by e-transfer or payment link — and adds the order to Star's list. No typing, no copying details across apps.`;
+});
+document.getElementById('caterForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const m=document.getElementById('caterMsg');m.classList.remove('hidden');
+ m.innerHTML=`<b>Enquiry sent (demo).</b> Thanks, ${document.getElementById('ename').value}! In the real version Star gets your event details as one tidy card — date, guests, occasion, budget — and replies with a quote or a few questions. Big orders need a month's notice, so you're right on time.`;
+});
+</script>
+</body>
+</html>
